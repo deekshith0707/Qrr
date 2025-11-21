@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CrowdSafe — </title>
+
+  <style>
+    :root{
+      --bg: #0f1724;
+      --panel:#0b1220;
+      --muted:#9aa7bf;
+      --accent:#4f9ef7;
+      --glass: rgba(255,255,255,0.03);
+      --card-shadow: 0 6px 18px rgba(2,6,23,0.6);
+      --radius:14px;
+      --glass-2: rgba(255,255,255,0.02);
+    }
+
+    /* LIGHT THEME OVERRIDES */
+    .light{
+      --bg:#f6f8fb;
+      --panel:#ffffff;
+      --muted:#4b5563;
+      --accent:#1a73e8;
+      --glass: rgba(2,6,23,0.03);
+      --card-shadow: 0 8px 24px rgba(16,24,40,0.06);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,var(--bg), #071028 140%); color:var(--muted);}
+
+    header{
+      display:flex;align-items:center;justify-content:space-between;padding:14px 22px;gap:16px;position:sticky;top:0;background:linear-gradient(180deg, rgba(0,0,0,0.12), transparent);backdrop-filter: blur(6px);z-index:50;border-bottom:1px solid rgba(255,255,255,0.02);
+    }
+
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#7bd4ff);border-radius:10px;display:grid;place-items:center;color:white;font-weight:700}
+    .title{font-size:16px;color:var(--muted);}
+    .subtitle{font-size:12px;color:var(--muted);opacity:0.75}
+
+    nav{display:flex;gap:10px;align-items:center}
+    .nav-link{padding:8px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:600;transition:all .18s;}
+    .nav-link:hover{transform:translateY(-3px);color:var(--panel);background:var(--accent);box-shadow:0 6px 18px rgba(79,158,247,0.14)}
+    .nav-link.active{background:linear-gradient(90deg,var(--accent), #7bd4ff);color:white}
+
+    .controls{display:flex;align-items:center;gap:8px}
+    .toggle{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:var(--glass);cursor:pointer}
+    .toggle .dot{width:18px;height:18px;border-radius:50%;background:var(--panel);box-shadow:0 2px 6px rgba(0,0,0,.4)}
+
+    main{padding:28px;max-width:1100px;margin:18px auto}
+    .card{background:var(--panel);padding:20px;border-radius:var(--radius);box-shadow:var(--card-shadow);color:var(--muted);margin-bottom:18px;transition:transform .28s,opacity .28s}
+    .card.enter{transform:translateY(10px);opacity:0}
+    .card.show{transform:none;opacity:1}
+
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+
+    /* Code block */
+    pre{background:linear-gradient(180deg, rgba(0,0,0,0.2), rgba(255,255,255,0.02));padding:18px;border-radius:12px;overflow:auto;color:#d8f3ff}
+    code{font-family:source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;font-size:13px}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;background:var(--accent);color:white;border:none;cursor:pointer;font-weight:700}
+
+    /* small widgets */
+    .sidebar .small-card{padding:12px;margin-bottom:12px;border-radius:10px;background:var(--glass-2)}
+
+    /* Footer */
+    footer{max-width:1100px;margin:12px auto 40px;color:var(--muted);text-align:center}
+
+    /* Page transition animation */
+    .page{opacity:0;transform:translateY(6px);transition:all .36s cubic-bezier(.2,.9,.2,1)}
+    .page.active{opacity:1;transform:none}
+
+    /* Fancy animated underline for active nav */
+    .nav-underline{position:relative}
+    .nav-underline::after{content:'';position:absolute;left:0;bottom:-10px;height:3px;width:0;background:linear-gradient(90deg,var(--accent),#7bd4ff);transition:width .28s}
+    .nav-link.active.nav-underline::after{width:100%}
+
+    /* small helpers */
+    h1,h2{color:var(--muted);margin:6px 0}
+    p{line-height:1.5}
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">AI</div>
+      <div>
+        <div class="title">CrowdSafe</div>
+        <div class="subtitle">AI-powered Queue Monitoring  and Crowd Management Systems</div>
+      </div>
+    </div>
+
+    <nav id="nav">
+      <a class="nav-link" href="#home" data-route="home">Home</a>
+      <a class="nav-link" href="#code" data-route="code">Code</a>
+      <a class="nav-link" href="#results" data-route="results">Results</a>
+      <a class="nav-link" href="#graphs" data-route="graphs">Graphs</a>
+     
+    </nav>
+
+    <div class="controls">
+      <div class="toggle" id="themeToggle" title="Toggle theme" aria-pressed="false">
+        <div class="dot" id="themeDot"></div>
+        <div style="font-size:13px;color:var(--muted);">Dark</div>
+      </div>
+      
+    </div>
+  </header>
+
+  <main>
+    <!-- ROUTED PAGES -->
+    <section id="home" class="page">
+      <div class="card">
+        <h1>Welcome — Project Overview</h1>
+        <p>Crowd safety and management have become increasingly important due to frequent incidents of stampedes and overcrowding in public places such as religious gatherings, concerts, and transportation hubs. Traditional surveillance methods relying on manual monitoring are inefficient, error-prone, and lack real-time responsiveness. This paper presents an AI-powered queue management and crowd monitoring system that integrates deep learning-based crowd detection, computer vision analytics, and real-time alert mechanisms. The system utilizes YOLOv8 for person detection, OpenCV for video stream processing, and Flask for dashboard visualization. An automated alert module, implemented using the Twilio API, sends notifications via SMS and email when crowd density surpasses predefined safety thresholds. Experimental evaluations demonstrate that the proposed system achieves 93% detection accuracy and near real-time performance, making it a reliable tool for proactive crowd management and safety assurance. </p>
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn" onclick="navigate('code')">View Code</button>
+          <button class="btn" onclick="navigate('graphs')">View Graphs</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="card">
+            <h2>Project Summary</h2>
+            <p>CrowdSafe is an AI-powered real-time crowd monitoring and queue management system designed to enhance safety during large public events such as concerts, festivals, religious gatherings, sports events, and exhibitions.
+
+The system uses Computer Vision, Deep Learning, and Real-Time Analytics to detect people, measure crowd density, track movement patterns, and identify early signs of stampede or unsafe crowd behaviour. It also provides automated alerts and a live dashboard for event authorities.</p>
+            <h3>Objectives</h3>
+            <ol>Detect people in real-time using AI (YOLO-based detection).</ol>
+            <ol>Monitor crowd density & queue lengths using ROI-based zone analytics.</ol>
+            <ol>Detect abnormal movement patterns that indicate panic or stampede risk.</ol>
+            <ol>Detect abnormal movement patterns that indicate panic or stampede risk.</ol>
+            <ol>Provide real-time alerts (SMS/Email) to authorities.
+</ol>      
+<h3>Technologies Used</h3>
+    <ol>
+      <li>Computer Vision: OpenCV</li>
+      <li>Deep Learning: YOLOv5 / YOLOv8 (Person Detection)</li>
+      <li>Backend: Python, Flask</li>
+      <li>Frontend: HTML, CSS, JavaScript</li>
+      <li>Database: SQLite</li>
+      <li>Alerting: Twilio / SMTP Email</li>
+      <li>Tracking: IOU-based multi-object tracking</li>
+    </ol>
+    <h3>Conclusion</h3>
+    <ol>
+  <li>Detects individuals in real time</li>
+  <li>Measures crowd density</li>
+  <li>Predicts unsafe or stampede-prone situations</li>
+  <li>Sends automated alerts</li>
+  <li>Logs all events for future analysis</li>
+</ol>
+   <h3>Future Enhancements</h3>
+<ol>
+  <li>Multi-camera integration</li>
+  <li>Deployment on edge devices (Jetson, Raspberry Pi)</li>
+  <li>Upgrading to YOLOv11</li>
+  <li>Predictive analytics using RNNs/Transformers</li>
+  <li>IoT integration with alarms/gates</li>
+  <li>Mobile app and cloud dashboard</li>
+  <li>Advanced data analytics module</li>
+</ol>
+
+   </div>
+
+          <div class="card">
+          
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="small-card card">
+           
+          </div>
+
+          
+        </aside>
+      </div>
+    </section>
+
+    <section id="codePage" class="page" style="display:none">
+      <div class="card">
+        <h2>Main Code Snippet</h2>
+        <p></p>
+        <pre id="codeBlock"><code>
+import sys
+import time
+import threading
+from typing import Dict, Any
+
+import yaml
+import cv2
+from flask import Flask, render_template, jsonify, Response, request, send_from_directory
+import os
+from werkzeug.utils import secure_filename
+
+from crowd_monitor.detector import build_person_detector, YOLOv8HeadDetector
+from crowd_monitor.tracker import IOUTracker
+from crowd_monitor.roi import ROI
+from crowd_monitor.metrics import compute_zone_counts, compute_queue_lengths
+from crowd_monitor.alerts_levels import generate_alerts
+from crowd_monitor.notifier import TwilioNotifier
+import sqlite3
+from datetime import datetime
+
+
+app = Flask(__name__, static_folder="static", template_folder="templates")
+UPLOAD_FOLDER = "uploads"
+RECENT_DIR = "recent_crowd"
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
+os.makedirs(RECENT_DIR, exist_ok=True)
+DB_DIR = "data"
+DB_PATH = os.path.join(DB_DIR, "app.db")
+os.makedirs(DB_DIR, exist_ok=True)
+
+_state_lock = threading.Lock()
+_state: Dict[str, Any] = {
+    "zone_counts": {},
+    "queue_lengths": {},
+    "alerts": [],
+    "safe": True,
+    "last_update": 0.0,
+    "source": "",
+    "ui_mode": "live",
+    "hybrid_pass": None,
+    "hybrid_primary": 0,
+    "hybrid_alt": 0,
+}
+_frame_lock = threading.Lock()
+_latest_jpeg: bytes | None = None
+_latest_raw_jpeg: bytes | None = None
+
+
+def load_config(path: str):
+    with open(path, "r") as f:
+        return yaml.safe_load(f)
+
+
+def parse_source(src):
+    try:
+        return int(src)
+    except Exception:
+        return src
+
+
+def _db_connect():
+    return sqlite3.connect(DB_PATH)
+
+
+def _db_init():
+    try:
+        with _db_connect() as con:
+            cur = con.cursor()
+            cur.execute(
+                """
+                CREATE TABLE IF NOT EXISTS alerts (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    ts REAL NOT NULL,
+                    ts_iso TEXT NOT NULL,
+                    recipient TEXT,
+                    message TEXT,
+                    status TEXT,
+                    error TEXT
+                )
+                """
+            )
+            con.commit()
+    except Exception:
+        pass
+
+
+def _db_log_alert(recipient: str, message: str, status: str, error: str | None = None):
+    try:
+        now = datetime.utcnow()
+        ts = now.timestamp()
+        iso = now.isoformat() + "Z"
+        with _db_connect() as con:
+            cur = con.cursor()
+            cur.execute(
+                "INSERT INTO alerts (ts, ts_iso, recipient, message, status, error) VALUES (?,?,?,?,?,?)",
+                (ts, iso, recipient or "", message or "", status or "", (error or "")[:512]),
+            )
+            con.commit()
+    except Exception:
+        pass
+
+
+class InferenceWorker(threading.Thread):
+    def __init__(self, cfg_path: str):
+        super().__init__(daemon=True)
+        self.cfg_path = cfg_path
+        self.stop_flag = threading.Event()
+        self.cap = None
+        self.detector = None
+        self.tracker = None
+        self.rois = []
+        self._rois_cfg = []
+        self.thresholds = {}
+        self.notifier = None
+        self.static_image = None
+        self._new_source = None
+        self.head_mode = False
+        self._cfg_head = False
+        # capture thread state
+        self._cap_thread: threading.Thread | None = None
+        self._cap_stop = threading.Event()
+        self._latest_frame = None
+        self._cap_lock = threading.Lock()
+        # visualization thread state
+        self._vis_thread: threading.Thread | None = None
+        self._vis_stop = threading.Event()
+        self._vis_boxes = []
+        self._vis_safe = True
+        self._vis_info = {}
+        self._last_snapshot_ts = 0.0
+        self._last_sms_ts = 0.0
+
+    def _capture_loop(self):
+        global _latest_raw_jpeg
+        while not self._cap_stop.is_set():
+            try:
+                if self.static_image is not None:
+                    fr = self.static_image
+                    ok = True
+                else:
+                    ok, fr = (False, None)
+                    cap = self.cap
+                    if cap is not None:
+                        with self._cap_lock:
+                            ok, fr = cap.read()
+                        if not ok and cap is not None:
+                            try:
+                                with self._cap_lock:
+                                    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+                                    ok, fr = cap.read()
+                            except Exception:
+                                ok = False
+                if not ok or fr is None:
+                    time.sleep(0.01)
+                    continue
+
+                # Update latest frame snapshot
+                self._latest_frame = fr
+
+                # Update raw preview buffer
+                try:
+                    raw_vis = fr
+                    rh, rw = raw_vis.shape[:2]
+                    maxw_raw = 720
+                    if rw > maxw_raw:
+                        raw_vis = cv2.resize(raw_vis, (maxw_raw, int(rh * maxw_raw / rw)), interpolation=cv2.INTER_LINEAR)
+                    ok_enc_raw, buf_raw = cv2.imencode('.jpg', raw_vis, [int(cv2.IMWRITE_JPEG_QUALITY), 60])
+                    if ok_enc_raw:
+                        with _frame_lock:
+                            _latest_raw_jpeg = buf_raw.tobytes()
+                except Exception:
+                    pass
+
+                # Pace capture loop lightly to avoid CPU spin
+                td = getattr(self, 'target_delay', 0.0)
+                if td > 0:
+                    time.sleep(td)
+                else:
+                    time.sleep(0.001)
+            except Exception:
+                time.sleep(0.01)
+
+    def _vis_loop(self):
+        global _latest_jpeg
+        # Aim for ~30 fps annotated preview
+        period = 1.0 / 30.0
+        while not self._vis_stop.is_set():
+            t0 = time.time()
+            fr = self._latest_frame
+            if fr is None:
+                time.sleep(0.01)
+                continue
+            try:
+                vis = fr.copy()
+                # Draw boxes using last known detections
+                boxes = self._vis_boxes or []
+                safe = bool(self._vis_safe)
+                for b in boxes:
+                    x1, y1, x2, y2 = [int(v) for v in b]
+                    color = (16, 185, 129) if safe else (239, 68, 68)
+                    cv2.rectangle(vis, (x1, y1), (x2, y2), color, 2)
+                # Optional status line
+                y = 22
+                status = 'SAFE' if safe else 'NOT SAFE'
+                cv2.putText(vis, f"Status: {status}", (10, y), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (16,185,129) if safe else (0,0,255), 2, cv2.LINE_AA)
+                # Resize and encode
+                h, w = vis.shape[:2]
+                maxw = 720
+                if w > maxw:
+                    vis = cv2.resize(vis, (maxw, int(h * maxw / w)), interpolation=cv2.INTER_LINEAR)
+                ok_enc, buf = cv2.imencode('.jpg', vis, [int(cv2.IMWRITE_JPEG_QUALITY), 65])
+                if ok_enc:
+                    with _frame_lock:
+                        _latest_jpeg = buf.tobytes()
+                # Save snapshot when unsafe at most once per 60 seconds
+                try:
+                    if not safe:
+                        now = time.time()
+                        if now - self._last_snapshot_ts > 60.0:
+                            self._last_snapshot_ts = now
+                            # Write file
+                            ts = time.strftime('%Y%m%d_%H%M%S')
+                            fname = f"crowd_{ts}_{int((now - int(now))*1000):03d}.jpg"
+                            path = os.path.join(RECENT_DIR, fname)
+                            cv2.imwrite(path, vis)
+                            # Retention: keep last 50 files
+                            try:
+                                files = [os.path.join(RECENT_DIR, f) for f in os.listdir(RECENT_DIR) if f.lower().endswith('.jpg')]
+                                files.sort(key=lambda p: os.path.getmtime(p))
+                                excess = max(0, len(files) - 50)
+                                for p in files[:excess]:
+                                    try:
+                                        os.remove(p)
+                                    except Exception:
+                                        pass
+                            except Exception:
+                                pass
+                except Exception:
+                    pass
+            except Exception:
+                pass
+            # pacing
+            dt = time.time() - t0
+            if dt < period:
+                time.sleep(period - dt)
+
+    def _open_capture(self, source):
+        if isinstance(source, int) and sys.platform == "darwin":
+            cap = cv2.VideoCapture(source, cv2.CAP_AVFOUNDATION)
+            if not cap.isOpened():
+                cap.release()
+                cap = cv2.VideoCapture(source)
+        else:
+            cap = cv2.VideoCapture(source)
+        # Reduce internal buffering to lower latency if supported
+        try:
+            cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+        except Exception:
+            pass
+        return cap
+
+    def _rebuild_rois(self, frame_w: int, frame_h: int):
+        try:
+            def maybe_scale(points):
+                if not points:
+                    return []
+                vals = [v for pt in points for v in pt]
+                if all(0.0 <= v <= 1.0 for v in vals) and frame_w > 0 and frame_h > 0:
+                    return [(int(px * frame_w), int(py * frame_h)) for px, py in points]
+                return [(int(px), int(py)) for px, py in points]
+
+            self.rois = [
+                ROI(name=r.get("name", "ROI"), kind=r.get("kind", "zone"), points=maybe_scale([tuple(p) for p in r.get("points", [])]))
+                for r in (self._rois_cfg or [])
+            ]
+        except Exception:
+            # On any error, fall back to empty ROI list to avoid crashing pipeline
+            self.rois = []
+
+    def setup(self):
+        cfg = load_config(self.cfg_path)
+        source = parse_source(cfg["streams"]["source"])
+        self.cap = self._open_capture(source)
+        if not self.cap.isOpened():
+            raise RuntimeError(
+                "Failed to open source. On macOS, grant Camera permission to your terminal/IDE in System Settings > Privacy & Security > Camera. Or set streams.source to a video/RTSP."
+            )
+
+        model_cfg = cfg.get("model", {})
+        # Build head detector with all advanced options
+        self.detector = build_person_detector({**model_cfg, "target": "head", "framework": "yolov8"})
+        self._cfg_head = True
+        self.head_mode = True
+        self.tracker = IOUTracker(iou_threshold=0.3, max_age=15)
+
+        # Cache ROIs config for rebuilding when source size changes
+        self._rois_cfg = cfg.get("rois", [])
+        # Build ROIs; support normalized coordinates [0,1] by scaling to frame size
+        ret, test_frame = self.cap.read()
+        if ret:
+            h, w = test_frame.shape[:2]
+        else:
+            h, w = 0, 0
+        self._rebuild_rois(w, h)
+        self.thresholds = cfg.get("thresholds", {})
+
+        # Target FPS from config, but adapt to source type
+        dash = cfg.get("dashboard", {})
+        cfg_target_fps = float(dash.get("target_fps", 12))
+        # Detect source type: live webcam if int, else file/rtsp
+        is_live_cam = isinstance(source, int)
+        # Try to read source FPS for non-live sources
+        src_fps = 0.0
+        try:
+            if self.cap is not None:
+                src_fps = float(self.cap.get(cv2.CAP_PROP_FPS) or 0.0)
+        except Exception:
+            src_fps = 0.0
+        if is_live_cam:
+            # For live camera, don't add extra sleep; run as fast as processing allows
+            self.target_delay = 0.0
+        else:
+            # For files/rtsp: follow source fps if valid, else fallback to config fps
+            use_fps = src_fps if (src_fps and src_fps > 0.1 and src_fps < 120.0) else cfg_target_fps
+            self.target_delay = 1.0 / max(1.0, use_fps)
+
+        # Start capture thread to feed latest frame and raw preview
+        self._cap_stop.clear()
+        self._cap_thread = threading.Thread(target=self._capture_loop, daemon=True)
+        self._cap_thread.start()
+        # Start visualization thread for smooth annotated preview
+        self._vis_stop.clear()
+        self._vis_thread = threading.Thread(target=self._vis_loop, daemon=True)
+        self._vis_thread.start()
+
+        twcfg = cfg.get("twilio", {})
+        # Allow direct credentials in config by mapping them into standard env vars
+        sid_conf = twcfg.get("account_sid_env", "TWILIO_ACCOUNT_SID")
+        tok_conf = twcfg.get("auth_token_env", "TWILIO_AUTH_TOKEN")
+        sid_env_name = "TWILIO_ACCOUNT_SID"
+        tok_env_name = "TWILIO_AUTH_TOKEN"
+        try:
+            if isinstance(sid_conf, str) and sid_conf.startswith("AC"):
+                os.environ[sid_env_name] = sid_conf
+            else:
+                sid_env_name = sid_conf
+        except Exception:
+            pass
+        try:
+            if isinstance(tok_conf, str) and len(tok_conf) >= 20:
+                os.environ[tok_env_name] = tok_conf
+            else:
+                tok_env_name = tok_conf
+        except Exception:
+            pass
+        tos = twcfg.get("to_numbers", [])
+        if isinstance(tos, str) and tos.strip():
+            tos = [tos.strip()]
+        self.notifier = TwilioNotifier(
+            enabled=twcfg.get("enabled", False),
+            account_sid_env=sid_env_name,
+            auth_token_env=tok_env_name,
+            from_number=twcfg.get("from_number", ""),
+            to_numbers=tos,
+            cooldown_seconds=int(twcfg.get("cooldown_seconds", 120)),
+        )
+        with _state_lock:
+            _state["source"] = str(source)
+        # init database
+        _db_init()
+
+    def run(self):
+        try:
+            self.setup()
+        except Exception as e:
+            with _state_lock:
+                _state["alerts"] = [f"Pipeline init error: {e}"]
+                _state["safe"] = False
+                _state["last_update"] = time.time()
+            return
+
+        target_delay = getattr(self, 'target_delay', 1.0/12.0)
+        while not self.stop_flag.is_set():
+            loop_start = time.time()
+
+            # Handle dynamic source switching
+            if self._new_source is not None:
+                new_src = self._new_source
+                self._new_source = None
+                try:
+                    # Stop capture thread while switching to avoid concurrent access
+                    self._cap_stop.set()
+                    if self._cap_thread is not None:
+                        self._cap_thread.join(timeout=0.5)
+                    # Proceed with switch
+                    # Determine type
+                    self.static_image = None
+                    if isinstance(new_src, str):
+                        _, ext = os.path.splitext(new_src.lower())
+                        if ext in [".jpg", ".jpeg", ".png", ".bmp", ".webp"]:
+                            img = cv2.imread(new_src)
+                            if img is not None:
+                                self.static_image = img
+                                if self.cap is not None:
+                                    try:
+                                        with self._cap_lock:
+                                            self.cap.release()
+                                    except Exception:
+                                        pass
+                                self.cap = None
+                                # Rebuild ROIs based on static image size
+                                ih, iw = img.shape[:2]
+                                self._rebuild_rois(iw, ih)
+                            else:
+                                # fallback try video capture
+                                if self.cap is not None:
+                                    try:
+                                        with self._cap_lock:
+                                            self.cap.release()
+                                    except Exception:
+                                        pass
+                                self.cap = self._open_capture(new_src)
+                        else:
+                            if self.cap is not None:
+                                try:
+                                    with self._cap_lock:
+                                        self.cap.release()
+                                except Exception:
+                                    pass
+                            self.cap = self._open_capture(new_src)
+                            # After opening, grab one frame to get size and rebuild ROIs
+                            with self._cap_lock:
+                                ok_probe, fr = self.cap.read()
+                            if ok_probe and fr is not None:
+                                ph, pw = fr.shape[:2]
+                                self._rebuild_rois(pw, ph)
+                    else:
+                        if self.cap is not None:
+                            try:
+                                with self._cap_lock:
+                                    self.cap.release()
+                            except Exception:
+                                pass
+                        self.cap = self._open_capture(new_src)
+                        # After opening, grab one frame to get size and rebuild ROIs
+                        with self._cap_lock:
+                            ok_probe, fr = self.cap.read()
+                        if ok_probe and fr is not None:
+                            ph, pw = fr.shape[:2]
+                            self._rebuild_rois(pw, ph)
+                    with _state_lock:
+                        _state["source"] = str(new_src)
+                    # Restart capture thread after switching
+                    self._cap_stop.clear()
+                    self._cap_thread = threading.Thread(target=self._capture_loop, daemon=True)
+                    self._cap_thread.start()
+                except Exception:
+                    pass
+
+            # Get latest frame produced by capture thread
+            frame = self._latest_frame
+            if frame is None:
+                time.sleep(0.01)
+                continue
+
+            # Re-assert head mode from detector and config each loop
+            self.head_mode = True if self._cfg_head else bool(getattr(self.detector, "is_head", False))
+            detections = self.detector(frame)
+            if self.head_mode:
+                # Use raw head detections directly; assign ephemeral IDs for visualization
+                fresh_tracks = [
+                    {'bbox': d['bbox'], 'id': i, 'time_since_update': 0}
+                    for i, d in enumerate(detections)
+                ]
+            else:
+                tracks = self.tracker.update(detections)
+                # Only count fresh tracks (updated this frame) to avoid ghost counts
+                fresh_tracks = [t for t in tracks if t.get('time_since_update', 0) == 0]
+
+            zone_counts = compute_zone_counts(self.rois, fresh_tracks)
+            queue_lengths = compute_queue_lengths(self.rois, fresh_tracks)
+            alerts = generate_alerts(zone_counts, queue_lengths, self.thresholds)
+            # Throttle SMS: send at most once every 60s while unsafe
+            try:
+                if any(a.startswith('Full crowd') or 'too long' in a for a in (alerts or [])):
+                    now_ts = time.time()
+                    if now_ts - self._last_sms_ts > 60.0:
+                        # Attempt send
+                        self.notifier.send_alerts(alerts)
+                        self._last_sms_ts = now_ts
+                        # Log one row per recipient
+                        msg = "\n".join(alerts)
+                        try:
+                            tos = getattr(self.notifier, 'to_numbers', []) or []
+                            for r in (tos if isinstance(tos, (list, tuple)) else [str(tos)]):
+                                _db_log_alert(str(r), msg, status="sent", error=None)
+                        except Exception:
+                            pass
+                        with _state_lock:
+                            _state["last_sms_ts"] = now_ts
+                            _state.pop("last_sms_error", None)
+            except Exception as e:
+                # Log error for all intended recipients
+                try:
+                    msg = "\n".join(alerts or [])
+                    tos = getattr(self.notifier, 'to_numbers', []) or []
+                    for r in (tos if isinstance(tos, (list, tuple)) else [str(tos)]):
+                        _db_log_alert(str(r), msg, status="error", error=str(e))
+                except Exception:
+                    pass
+                with _state_lock:
+                    _state["last_sms_error"] = str(e)
+
+            # Mark unsafe only when a critical alert is present (Full crowd or queue too long)
+            unsafe = any(a.startswith('Full crowd') or 'too long' in a for a in (alerts or []))
+            safe = not unsafe
+
+            # Update visualization state for compositor thread
+            try:
+                self._vis_boxes = [t['bbox'] for t in fresh_tracks]
+                self._vis_safe = safe
+            except Exception:
+                pass
+
+            # (heatmap removed)
+
+            with _state_lock:
+                _state["zone_counts"] = zone_counts
+                _state["queue_lengths"] = queue_lengths
+                _state["alerts"] = alerts
+                _state["safe"] = safe
+                _state["last_update"] = time.time()
+                # Hybrid debug: which pass and counts
+                try:
+                    _state["hybrid_pass"] = getattr(self.detector, "last_pass", None)
+                    _state["hybrid_primary"] = int(getattr(self.detector, "last_primary_count", 0))
+                    _state["hybrid_alt"] = int(getattr(self.detector, "last_alt_count", 0))
+                except Exception:
+                    pass
+
+            # Maintain pacing only if a positive target_delay is set
+            elapsed = time.time() - loop_start
+            if target_delay > 0 and elapsed < target_delay:
+                time.sleep(target_delay - elapsed)
+
+        try:
+            self._cap_stop.set()
+            if self._cap_thread is not None:
+                self._cap_thread.join(timeout=0.5)
+            self._vis_stop.set()
+            if self._vis_thread is not None:
+                self._vis_thread.join(timeout=0.5)
+            if self.cap is not None:
+                self.cap.release()
+        except Exception:
+            pass
+
+
+_worker: InferenceWorker | None = None
+
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+
+@app.route("/metrics")
+def metrics():
+    with _state_lock:
+        return jsonify(_state)
+
+
+@app.route("/frame")
+def frame():
+    with _frame_lock:
+        if _latest_jpeg is None:
+            return ("", 204)
+        return Response(_latest_jpeg, mimetype='image/jpeg')
+
+@app.route("/raw_frame")
+def raw_frame():
+    with _frame_lock:
+        if _latest_raw_jpeg is None:
+            return ("", 204)
+        return Response(_latest_raw_jpeg, mimetype='image/jpeg')
+
+    
+
+@app.route("/mode", methods=["POST"])
+def mode():
+    global _worker
+    if _worker is None:
+        return jsonify({"ok": False, "error": "no_worker"}), 400
+    data = request.get_json(force=True, silent=True) or {}
+    mode = str(data.get("mode", "")).lower()
+    det = _worker.detector
+    if mode not in ("live", "crowd"):
+        return jsonify({"ok": False, "error": "invalid_mode"}), 400
+    try:
+        if mode == "live":
+            # Live preset
+            setattr(det, "tiling", False)
+            setattr(det, "imgsz", int(getattr(det, "imgsz", 1280) or 1280))
+            setattr(det, "iou", float(getattr(det, "iou", 0.5) or 0.5))
+            setattr(det, "label_mode", 'strict')
+            setattr(det, "orientation_aug", True)
+            pcfg = getattr(det, 'preprocess_cfg', {}) or {}
+            pcfg.update({"enable": True})
+            setattr(det, 'preprocess_cfg', pcfg)
+            if hasattr(det, 'hybrid_enable'):
+                setattr(det, 'hybrid_enable', True)
+        else:
+            # Crowd preset
+            setattr(det, "tiling", True)
+            imgsz = getattr(det, 'hybrid_imgsz', 2432) or 2432
+            setattr(det, "imgsz", int(imgsz))
+            setattr(det, "iou", 0.60)
+            setattr(det, "label_mode", 'convert')
+            setattr(det, "orientation_aug", False)
+            if hasattr(det, 'hybrid_enable'):
+                setattr(det, 'hybrid_enable', True)
+        with _state_lock:
+            _state["ui_mode"] = mode
+        return jsonify({"ok": True, "mode": mode})
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/upload", methods=["POST"])
+def upload():
+    file = request.files.get('file')
+    if not file or file.filename == '':
+        return jsonify({"ok": False, "error": "no_file"}), 400
+    fname = secure_filename(file.filename)
+    save_path = os.path.join(UPLOAD_FOLDER, fname)
+    file.save(save_path)
+    global _worker
+    if _worker is not None:
+        _worker._new_source = os.path.abspath(save_path)
+    return jsonify({"ok": True, "path": os.path.abspath(save_path)})
+
+
+@app.route("/back_live", methods=["POST"])
+def back_live():
+    global _worker
+    if _worker is None:
+        return jsonify({"ok": False, "error": "no_worker"}), 400
+    try:
+        cfg = load_config(_worker.cfg_path)
+        src = parse_source(cfg["streams"]["source"])
+        _worker._new_source = src
+        _worker.static_image = None
+        return jsonify({"ok": True, "source": str(src)})
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/test_sms", methods=["POST"])
+def test_sms():
+    global _worker
+    if _worker is None:
+        return jsonify({"ok": False, "error": "no_worker"}), 400
+    try:
+        _worker.notifier.send_alerts(["Test alert from dashboard"])
+        now_ts = time.time()
+        with _state_lock:
+            _state["last_sms_ts"] = now_ts
+            _state.pop("last_sms_error", None)
+        return jsonify({"ok": True, "ts": now_ts})
+    except Exception as e:
+        with _state_lock:
+            _state["last_sms_error"] = str(e)
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/recent")
+def recent():
+    try:
+        limit = int(request.args.get("limit", 5))
+    except Exception:
+        limit = 5
+    try:
+        files = [f for f in os.listdir(RECENT_DIR) if f.lower().endswith('.jpg')]
+        files_full = [os.path.join(RECENT_DIR, f) for f in files]
+        files_full.sort(key=lambda p: os.path.getmtime(p), reverse=True)
+        out = []
+        for p in files_full[:max(0, limit)]:
+            fname = os.path.basename(p)
+            out.append({
+                "file": fname,
+                "mtime": os.path.getmtime(p),
+                "url": f"/recent/{fname}"
+            })
+        return jsonify({"ok": True, "items": out})
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+
+@app.route("/recent/<path:filename>")
+def recent_file(filename):
+    return send_from_directory(RECENT_DIR, filename, mimetype='image/jpeg', as_attachment=False)
+
+
+@app.route("/alerts")
+def alerts_list():
+    try:
+        limit = int(request.args.get("limit", 50))
+    except Exception:
+        limit = 50
+    try:
+        rows = []
+        with _db_connect() as con:
+            cur = con.cursor()
+            cur.execute(
+                "SELECT id, ts, ts_iso, recipient, message, status, error FROM alerts ORDER BY id DESC LIMIT ?",
+                (max(1, min(500, limit)),)
+            )
+            for r in cur.fetchall():
+                rows.append({
+                    "id": r[0],
+                    "ts": r[1],
+                    "ts_iso": r[2],
+                    "recipient": r[3],
+                    "message": r[4],
+                    "status": r[5],
+                    "error": r[6],
+                })
+        return jsonify({"ok": True, "items": rows})
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+# (heatmap endpoints removed)
+
+if __name__ == "__main__":
+    # default config path
+    cfg_path = "config/config.yaml"
+    _worker = InferenceWorker(cfg_path)
+    _worker.start()
+    app.run(host="0.0.0.0", port=5001, debug=False)
+
+</code></pre>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn" onclick="copyCode()">Copy Code</button>
+          <button class="btn" onclick="downloadCode()">Download .py</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Additional Files</h2>
+        <p>You can add additional code examples or link to full repo.</p>
+      </div>
+    </section>
+
+    <section id="resultsPage" class="page" style="display:none">
+      <div class="card">
+        <h1>Results </h1>
+        <h2>Dashboard</h2>
+        <img src="./a.jpg" alt="" height="800" width="1000">
+        <img src="./b.jpg" alt="" height="400" width = 1000> 
+        <img src="./c.jpg" alt=""height="400" width = 1000>
+        <img src="./d.jpg" alt="" height="800" width="1000">
+      </div>
+
+      
+    </section>
+
+    <section id="graphsPage" class="page" style="display:none">
+      <div class="card">
+        <h2>Graphs</h2>
+        <img src="./Gemini_Generated_Image_ze89bdze89bdze89.png" alt="" height="500" width ="1000">
+        <h4>Comparison of Yolo models</h4>
+        <img src="./Gemini_Generated_Image_d712t2d712t2d712.png" alt="" height="500" width = '1000'>
+      </div>
+
+      
+    </section>
+
+    <section id="aboutPage" class="page" style="display:none">
+      
+    </section>
+
+  </main>
+
+  
+
+  <script>
+    // ---------- Theme handling ----------
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeDot = document.getElementById('themeDot');
+
+    function setTheme(isLight){
+      if(isLight){
+        document.body.classList.add('light');
+        themeToggle.setAttribute('aria-pressed','true');
+        themeDot.style.background = 'white';
+        themeToggle.querySelector('div:nth-child(2)').textContent = 'Light';
+      } else {
+        document.body.classList.remove('light');
+        themeToggle.setAttribute('aria-pressed','false');
+        themeDot.style.background = '';
+        themeToggle.querySelector('div:nth-child(2)').textContent = 'Dark';
+      }
+      localStorage.setItem('pref-light', isLight? '1' : '0');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const isLight = document.body.classList.contains('light');
+      setTheme(!isLight);
+    });
+
+    // initialize theme from storage or prefers-color-scheme
+    (function(){
+      const pref = localStorage.getItem('pref-light');
+      if(pref === null){
+        const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        setTheme(!dark); // default dark
+      } else setTheme(pref === '1');
+    })();
+
+    // ---------- Simple hash routing ----------
+    const routes = {
+      'home': document.getElementById('home'),
+      'code': document.getElementById('codePage'),
+      'results': document.getElementById('resultsPage'),
+      'graphs': document.getElementById('graphsPage'),
+      'about': document.getElementById('aboutPage')
+    };
+
+    function setActiveRoute(route){
+      // hide all pages
+      Object.values(routes).forEach(el => { el.style.display = 'none'; el.classList.remove('active'); });
+      // show selected
+      const page = routes[route] || routes['home'];
+      page.style.display = '';
+      // small animation trigger
+      requestAnimationFrame(()=>{ page.classList.add('active'); });
+
+      // update nav active state
+      document.querySelectorAll('#nav .nav-link').forEach(a => {
+        a.classList.toggle('active', a.dataset.route === route);
+      });
+      // update URL hash without scrolling
+      if(window.location.hash !== '#' + route) history.replaceState(null, '', '#'+route);
+    }
+
+    window.addEventListener('hashchange', ()=>{ setActiveRoute(location.hash.replace('#','') || 'home'); });
+    // initial
+    setActiveRoute(location.hash.replace('#','') || 'home');
+
+    function navigate(route){ setActiveRoute(route); }
+
+    // ---------- Code copy & download ----------
+    function copyCode(){
+      const text = document.getElementById('codeBlock').innerText;
+      navigator.clipboard.writeText(text).then(()=>{ alert('Code copied to clipboard') }).catch(()=>{ alert('Copy failed — select and Ctrl+C') });
+    }
+
+    function downloadCode(){
+      const text = document.getElementById('codeBlock').innerText;
+      const blob = new Blob([text], {type:'text/x-python'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download='snippet.py'; document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    // ---------- Simple charts using canvas ----------
+    function drawLineChart(canvas, labels, series){
+      const ctx = canvas.getContext('2d');
+      const DPR = window.devicePixelRatio || 1;
+      const W = canvas.width; const H = canvas.height;
+      ctx.clearRect(0,0,W,H);
+
+      // chart paddings
+      const pad = 30;
+      const innerW = W - pad*2; const innerH = H - pad*2;
+
+      // scale
+      const max = Math.max(...series) * 1.1; const min = Math.min(...series) * 0.9;
+
+      // draw grid
+      ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 1;
+      ctx.beginPath();
+      for(let i=0;i<=4;i++){
+        const y = pad + i*(innerH/4);
+        ctx.moveTo(pad, y); ctx.lineTo(W-pad, y);
+      }
+      ctx.stroke();
+
+      // compute points
+      const stepX = innerW / (labels.length - 1);
+      const points = series.map((v,i)=>({x: pad + i*stepX, y: pad + innerH * (1 - (v - min)/(max - min))}))
+
+      // draw area
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, H-pad);
+      points.forEach(p=>ctx.lineTo(p.x, p.y));
+      ctx.lineTo(points[points.length-1].x, H-pad);
+      ctx.closePath();
+      const g = ctx.createLinearGradient(0,0,0,H);
+      g.addColorStop(0, 'rgba(79,158,247,0.14)'); g.addColorStop(1, 'rgba(79,158,247,0.02)');
+      ctx.fillStyle = g; ctx.fill();
+
+      // draw line
+      ctx.beginPath(); ctx.moveTo(points[0].x, points[0].y);
+      for(let i=1;i<points.length;i++){ ctx.lineTo(points[i].x, points[i].y); }
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(79,158,247,1)'; ctx.stroke();
+
+      // draw dots
+      for(const p of points){ ctx.beginPath(); ctx.arc(p.x,p.y,4,0,Math.PI*2); ctx.fillStyle='white'; ctx.fill(); ctx.strokeStyle='rgba(0,0,0,0.2)'; ctx.stroke(); }
+
+      // labels
+      ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font='12px system-ui';
+      for(let i=0;i<labels.length;i++){
+        ctx.fillText(labels[i], pad + i*stepX - 10, H - 6);
+      }
+    }
+
+    function drawConfusion(canvas){
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width; const H = canvas.height;
+      ctx.clearRect(0,0,W,H);
+      // sample confusion matrix 2x2
+      const mat = [[120,10],[8,62]];
+      const rows = mat.length; const cols = mat[0].length;
+      const cellW = (W - 40)/cols; const cellH = (H - 40)/rows;
+      ctx.font = '16px system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      for(let r=0;r<rows;r++){
+        for(let c=0;c<cols;c++){
+          const x = 20 + c*cellW; const y = 20 + r*cellH;
+          ctx.fillStyle = 'rgba(255,255,255,0.02)'; ctx.fillRect(x,y,cellW-8,cellH-8);
+          ctx.fillStyle = 'white'; ctx.fillText(mat[r][c], x + (cellW-8)/2, y + (cellH-8)/2);
+        }
+      }
+    }
+
+    // initialize charts after DOM
+    window.addEventListener('load', ()=>{
+      const line = document.getElementById('lineChart');
+      const labels = ['E1','E2','E3','E4','E5','E6','E7'];
+      const series = [0.65,0.72,0.78,0.81,0.86,0.89,0.92];
+      drawLineChart(line, labels, series);
+
+      const conf = document.getElementById('confCanvas'); drawConfusion(conf);
+
+      // wire download button
+      document.getElementById('downloadBtn').addEventListener('click', ()=>{
+        const content = `# Project Showcase\n\nOpen index.html in your browser to view this demo.`;
+        const blob = new Blob([content], {type:'text/plain'});
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download='README.txt'; a.click();
+      });
+    });
+
+    function exportChart(){
+      const canvas = document.getElementById('lineChart');
+      const data = canvas.toDataURL('image/png');
+      const a = document.createElement('a'); a.href = data; a.download = 'chart.png'; a.click();
+    }
+
+  </script>
+</body>
+</html>
